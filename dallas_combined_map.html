@@ -54,10 +54,17 @@ body{font-family:'Segoe UI',sans-serif;background:#0f1117;color:#e0e0e0;height:1
 .sl-title{font-size:10px;text-transform:uppercase;letter-spacing:0.8px;color:#555;margin-bottom:7px;}
 .sl-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
 .sl-circle{border-radius:50%;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);flex-shrink:0;}
-</style>
+
+    .leaflet-tile-pane {
+        filter: invert(100%) hue-rotate(180deg) brightness(0.6) contrast(1.3);
+    }
+    
+    </style>
 </head>
 <body>
 <div id="header">
+    <a href="/segregation_map/" style="color:#4ECDC4;text-decoration:none;font-size:14px;margin-right:16px;white-space:nowrap;font-weight:bold;">&larr; Back to Map</a>
+    
   <div id="header-titles">
     <h1>Dallas–Fort Worth Census Block Networks</h1>
     <div class="subtitle">Louvain community detection · click legend to filter · hover nodes for details</div>
@@ -128,8 +135,8 @@ const edgesBuilt={mentions:false,mobility:false};
 const nodeLayerGroups={mentions:L.layerGroup(),mobility:L.layerGroup()};
 
 const map=L.map('map',{zoomControl:false}).setView([32.78,-96.85],10);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
-  attribution:'&copy; OpenStreetMap &copy; CartoDB',subdomains:'abcd',maxZoom:19
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',subdomains:'abc',maxZoom:19
 }).addTo(map);
 L.control.zoom({position:'bottomleft'}).addTo(map);
 
